@@ -1,0 +1,13 @@
+/* Styles communs (le reste est en ligne dans les gabarits, repris de la maquette). */
+html{scroll-behavior:smooth}
+body{margin:0;background:#12101A}
+
+.photo{display:flex}
+.track .i-pause{display:none}
+.track.is-playing .i-pause{display:block}.track.is-playing .i-play{display:none}
+.track.is-playing .track-title{color:var(--accent)}
+[id]{scroll-margin-top:80px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+a{color:#E3A93C}a:hover{color:#F5C66A}
+.nav a{color:#F5EFE3;text-decoration:none}.nav a:hover{color:#E3A93C}
+input,select,textarea{font:inherit}

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Nom de l'artiste] — Site officiel</title>
+<meta name="description" content="Site officiel de [Nom de l'artiste] : biographie, musique, vidéos, concerts et invitations.">
+<meta property="og:title" content="[Nom de l'artiste] — Site officiel">
+<meta property="og:description" content="Nouvel album disponible.">
+<meta property="og:image" content="[URL de l'image de partage]">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#12101A}
+:root{--accent:#E3A93C}
+.photo{display:flex}
+.track .i-pause{display:none}
+.track.is-playing .i-pause{display:block}.track.is-playing .i-play{display:none}
+.track.is-playing .track-title{color:var(--accent)}
+[id]{scroll-margin-top:80px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+a{color:#E3A93C}a:hover{color:#F5C66A}
+.nav a{color:#F5EFE3;text-decoration:none}.nav a:hover{color:#E3A93C}
+input,select,textarea{font:inherit}
+</style>
+
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #F5EFE3; background: #12101A; min-width: 0">
+
+<!-- NAV -->
+<header class="nav" style="position: sticky; top: 0; z-index: 20; background: rgba(18,16,26,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(245,239,227,0.08)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#accueil" style="font-family: Fraunces, Georgia, serif; font-size: 24px; font-weight: 600; letter-spacing: 0.5px">[Nom de l'artiste]</a>
+<nav aria-label="Menu principal" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
+<a href="#bio">Biographie</a><a href="#musique">Musique</a><a href="#videos">Vidéos</a><a href="#concerts">Concerts</a><a href="#invitations">Invitations</a><a href="#contact">Contact</a>
+</nav>
+<a href="#musique" style="background: var(--accent); color: #12101A; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none">Écouter</a>
+</div>
+</header>
+
+<!-- HERO parallax -->
+<section id="accueil" data-parallax-hero style="position: relative; overflow: hidden; min-height: 760px; display: flex; align-items: flex-end">
+<div class="photo" style="position: absolute; left: 0; right: 0; top: -120px; width: 100%; height: calc(100% + 240px); background: #2A2433; color: #B9B2A6; display: flex; align-items: flex-start; justify-content: flex-end; padding: 180px 32px 0 0; box-sizing: border-box; font-size: 14px; transform: translateY(var(--py, 0px))">Photo de l'artiste (plein écran)</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,16,26,0.15) 0%, rgba(18,16,26,0.55) 55%, #12101A 100%)"></div>
+<div style="position: relative; max-width: 1280px; width: 100%; margin: 0 auto; padding: 0 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<span style="color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase">Nouvel album · disponible</span>
+<h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: clamp(48px, 8vw, 104px); line-height: 0.95; font-weight: 700; max-width: 900px">[Titre du nouvel album]</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #D9D2C6; max-width: 620px">[Une phrase d'accroche : le message de l'album, en une ligne.]</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
+<a href="#musique" style="background: var(--accent); color: #12101A; padding: 16px 28px; border-radius: 999px; font-weight: 600; text-decoration: none">Écouter l'album</a>
+<a href="#videos" style="border: 1px solid rgba(245,239,227,0.5); color: #F5EFE3; padding: 16px 28px; border-radius: 999px; font-weight: 600; text-decoration: none">Voir le clip</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; font-size: 14px; color: #D9D2C6">
+<span style="padding: 8px 14px; border: 1px solid rgba(245,239,227,0.2); border-radius: 999px">Spotify</span><span style="padding: 8px 14px; border: 1px solid rgba(245,239,227,0.2); border-radius: 999px">Apple Music</span><span style="padding: 8px 14px; border: 1px solid rgba(245,239,227,0.2); border-radius: 999px">YouTube</span><span style="padding: 8px 14px; border: 1px solid rgba(245,239,227,0.2); border-radius: 999px">Deezer</span><span style="padding: 8px 14px; border: 1px solid rgba(245,239,227,0.2); border-radius: 999px">Boomplay</span>
+</div>
+</div>
+</section>
+
+<!-- BIO -->
+<section id="bio" style="background: #F5EFE3; color: #221E2B">
+<div style="max-width: 1280px; margin: 0 auto; padding: 112px 32px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div class="photo" style="flex: 1 1 380px; aspect-ratio: 4 / 5; background: #E4DACB; color: #5E5768; display: flex; align-items: center; justify-content: center; font-size: 14px; border-radius: 4px">Portrait</div>
+<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 20px; min-width: 0">
+<span style="color: #8A5A0B; font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase">Biographie</span>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: clamp(36px, 4vw, 56px); line-height: 1.05">[Une voix, une mission — titre de la bio]</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3B3545">[Biographie courte, 3 à 4 phrases : origines, appel à la louange, parcours musical, ce que sa musique veut transmettre.]</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3B3545">[Deuxième paragraphe : moments clés de la carrière, collaborations, scènes marquantes.]</p>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; padding-top: 12px; border-top: 1px solid #D8CDBC">
+<div><div style="font-size: 13px; color: #5E5768">Origine</div><div style="font-family: Fraunces, Georgia, serif; font-size: 22px">[Ville, pays]</div></div>
+<div><div style="font-size: 13px; color: #5E5768">Débuts</div><div style="font-family: Fraunces, Georgia, serif; font-size: 22px">[Année]</div></div>
+<div><div style="font-size: 13px; color: #5E5768">Albums</div><div style="font-family: Fraunces, Georgia, serif; font-size: 22px">[Nombre]</div></div>
+<div><div style="font-size: 13px; color: #5E5768">Langues</div><div style="font-family: Fraunces, Georgia, serif; font-size: 22px">[Français, …]</div></div>
+</div>
+<a href="#bio" style="color: #8A5A0B; font-weight: 600">Lire la biographie complète →</a>
+</div>
+</div>
+</section>
+
+<!-- PARALLAX BAND -->
+<section data-parallax-band style="position: relative; overflow: hidden; min-height: 520px; display: flex; align-items: center; justify-content: center">
+<div class="photo" style="position: absolute; left: 0; right: 0; top: -140px; width: 100%; height: calc(100% + 280px); background: #2A2433; color: #B9B2A6; display: flex; align-items: flex-start; justify-content: flex-end; padding: 160px 32px 0 0; box-sizing: border-box; font-size: 14px; transform: translateY(var(--py, 0px))">Photo de concert</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(18,16,26,0.62)"></div>
+<blockquote style="position: relative; margin: 0; padding: 0 32px; max-width: 880px; text-align: center">
+<p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.25; font-style: italic">« [Verset ou citation de l'artiste qui résume sa mission] »</p>
+<footer style="margin-top: 20px; color: var(--accent); font-size: 15px; letter-spacing: 2px; text-transform: uppercase">[Référence]</footer>
+</blockquote>
+</section>
+
+<!-- MUSIQUE -->
+<section id="musique" style="max-width: 1280px; margin: 0 auto; padding: 112px 32px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div><span style="color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase">Musique</span>
+<h2 style="margin: 8px 0 0; font-family: Fraunces, Georgia, serif; font-size: clamp(36px, 4vw, 56px)">Dernière sortie</h2></div>
+<a href="#musique" style="font-weight: 600">Toute la discographie →</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div class="photo" style="flex: 1 1 360px; max-width: 480px; aspect-ratio: 1 / 1; background: #2A2433; color: #B9B2A6; display: flex; align-items: center; justify-content: center; font-size: 14px; border-radius: 4px">Pochette de l'album</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0 0 4px; font-family: Fraunces, Georgia, serif; font-size: 32px">[Titre du nouvel album]</h3>
+<p style="margin: 0 0 16px; color: #B9B2A6">[Année] · [Nombre] titres · [Label]</p>
+<div class="track" style="display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(245,239,227,0.1)">
+<span style="width: 28px; color: #B9B2A6; font-size: 14px">01</span>
+<span class="track-title" style="flex: 1; font-size: 17px">[Titre 1]</span>
+<button type="button" class="play" aria-label="Écouter [Titre 1]" aria-pressed="false" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(245,239,227,0.3); background: transparent; color: #F5EFE3; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/></svg>
+</button>
+</div>
+<div class="track" style="display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(245,239,227,0.1)">
+<span style="width: 28px; color: #B9B2A6; font-size: 14px">02</span>
+<span class="track-title" style="flex: 1; font-size: 17px">[Titre 2]</span>
+<button type="button" class="play" aria-label="Écouter [Titre 2]" aria-pressed="false" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(245,239,227,0.3); background: transparent; color: #F5EFE3; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/></svg>
+</button>
+</div>
+<div class="track" style="display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(245,239,227,0.1)">
+<span style="width: 28px; color: #B9B2A6; font-size: 14px">03</span>
+<span class="track-title" style="flex: 1; font-size: 17px">[Titre 3]</span>
+<button type="button" class="play" aria-label="Écouter [Titre 3]" aria-pressed="false" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(245,239,227,0.3); background: transparent; color: #F5EFE3; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/></svg>
+</button>
+</div>
+<div class="track" style="display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(245,239,227,0.1)">
+<span style="width: 28px; color: #B9B2A6; font-size: 14px">04</span>
+<span class="track-title" style="flex: 1; font-size: 17px">[Titre 4]</span>
+<button type="button" class="play" aria-label="Écouter [Titre 4]" aria-pressed="false" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(245,239,227,0.3); background: transparent; color: #F5EFE3; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/></svg>
+</button>
+</div>
+<div class="track" style="display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(245,239,227,0.1)">
+<span style="width: 28px; color: #B9B2A6; font-size: 14px">05</span>
+<span class="track-title" style="flex: 1; font-size: 17px">[Titre 5]</span>
+<button type="button" class="play" aria-label="Écouter [Titre 5]" aria-pressed="false" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(245,239,227,0.3); background: transparent; color: #F5EFE3; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/></svg>
+</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px">
+<a href="#musique" style="background: var(--accent); color: #12101A; padding: 14px 24px; border-radius: 999px; font-weight: 600; text-decoration: none">Écouter sur Spotify</a>
+<a href="#musique" style="border: 1px solid rgba(245,239,227,0.4); color: #F5EFE3; padding: 14px 24px; border-radius: 999px; font-weight: 600; text-decoration: none">Paroles</a>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px"><div class="photo" style="width: 100%; aspect-ratio: 1 / 1; background: #221E2B; color: #B9B2A6; display: flex; align-items: center; justify-content: center; font-size: 13px">Pochette</div><b style="font-weight: 600">[Album précédent]</b><span style="color: #B9B2A6; font-size: 14px">[Année]</span></div>
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px"><div class="photo" style="width: 100%; aspect-ratio: 1 / 1; background: #221E2B; color: #B9B2A6; display: flex; align-items: center; justify-content: center; font-size: 13px">Pochette</div><b style="font-weight: 600">[Single]</b><span style="color: #B9B2A6; font-size: 14px">[Année]</span></div>
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px"><div class="photo" style="width: 100%; aspect-ratio: 1 / 1; background: #221E2B; color: #B9B2A6; display: flex; align-items: center; justify-content: center; font-size: 13px">Pochette</div><b style="font-weight: 600">[Album live]</b><span style="color: #B9B2A6; font-size: 14px">[Année]</span></div>
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px"><div class="photo" style="width: 100%; aspect-ratio: 1 / 1; background: #221E2B; color: #B9B2A6; display: flex; align-items: center; justify-content: center; font-size: 13px">Pochette</div><b style="font-weight: 600">[Premier album]</b><span style="color: #B9B2A6; font-size: 14px">[Année]</span></div>
+</div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos" style="background: #1C1926">
+<div style="max-width: 1280px; margin: 0 auto; padding: 112px 32px; display: flex; flex-direction: column; gap: 40px">
+<div><span style="color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase">Vidéos</span>
+<h2 style="margin: 8px 0 0; font-family: Fraunces, Georgia, serif; font-size: clamp(36px, 4vw, 56px)">Clips &amp; sessions live</h2></div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 2 1 560px; display: flex; flex-direction: column; gap: 12px"><div class="photo" style="width: 100%; aspect-ratio: 16 / 9; background: #2A2433; color: #B9B2A6; display: flex; align-items: center; justify-content: center; font-size: 14px">Clip officiel (YouTube)</div><b style="font-size: 18px; font-weight: 600">[Titre du clip] — Clip officiel</b></div>
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="photo" style="width: 100%; aspect-ratio: 16 / 9; background: #2A2433; color: #B9B2A6; display: flex; align-items: center; justify-content: center; font-size: 13px">Live</div><span>[Session live — lieu]</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="photo" style="width: 100%; aspect-ratio: 16 / 9; background: #2A2433; color: #B9B2A6; display: flex; align-items: center; justify-content: center; font-size: 13px">Coulisses</div><span>[Making-of / témoignage]</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CONCERTS -->
+<section id="concerts" style="max-width: 1280px; margin: 0 auto; padding: 112px 32px; display: flex; flex-direction: column; gap: 32px">
+<div><span style="color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase">Concerts</span>
+<h2 style="margin: 8px 0 0; font-family: Fraunces, Georgia, serif; font-size: clamp(36px, 4vw, 56px)">Prochaines dates</h2></div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 24px 0; border-top: 1px solid rgba(245,239,227,0.12)"><div style="width: 140px; white-space: nowrap; font-family: Fraunces, Georgia, serif; font-size: 28px; color: var(--accent)">[JJ MMM]</div><div style="flex: 1 1 280px"><div style="font-size: 20px; font-weight: 600">[Ville, pays]</div><div style="color: #B9B2A6">[Lieu / église]</div></div><a href="#concerts" style="border: 1px solid var(--accent); color: #F5EFE3; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none">Billets</a></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 24px 0; border-top: 1px solid rgba(245,239,227,0.12)"><div style="width: 140px; white-space: nowrap; font-family: Fraunces, Georgia, serif; font-size: 28px; color: var(--accent)">[JJ MMM]</div><div style="flex: 1 1 280px"><div style="font-size: 20px; font-weight: 600">[Ville, pays]</div><div style="color: #B9B2A6">[Lieu / église]</div></div><a href="#concerts" style="border: 1px solid var(--accent); color: #F5EFE3; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none">Billets</a></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 24px 0; border-top: 1px solid rgba(245,239,227,0.12); border-bottom: 1px solid rgba(245,239,227,0.12)"><div style="width: 140px; white-space: nowrap; font-family: Fraunces, Georgia, serif; font-size: 28px; color: var(--accent)">[JJ MMM]</div><div style="flex: 1 1 280px"><div style="font-size: 20px; font-weight: 600">[Ville, pays]</div><div style="color: #B9B2A6">[Lieu / église]</div></div><a href="#concerts" style="border: 1px solid var(--accent); color: #F5EFE3; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none">Billets</a></div>
+</div>
+</section>
+
+<!-- INVITATIONS / BOOKING -->
+<section id="invitations" style="background: #F5EFE3; color: #221E2B">
+<div style="max-width: 1280px; margin: 0 auto; padding: 112px 32px; display: flex; flex-wrap: wrap; gap: 64px">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 20px; min-width: 0">
+<span style="color: #8A5A0B; font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase">Invitations</span>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: clamp(36px, 4vw, 56px); line-height: 1.05">Inviter [Nom de l'artiste]</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3B3545">Églises, festivals, conventions, organisateurs : envoyez votre demande, l'équipe vous répond.</p>
+<div style="margin-top: 12px; padding: 24px; background: #EBE2D3; border-radius: 8px; display: flex; flex-direction: column; gap: 8px">
+<b style="font-size: 18px">Kit presse</b>
+<span style="color: #3B3545">Biographie, photos HD, logo et fiche technique.</span>
+<a href="#invitations" style="color: #8A5A0B; font-weight: 600">Télécharger le kit (PDF) →</a>
+</div>
+</div>
+<form style="flex: 1 1 480px; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px" id="booking-form">
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Nom<input type="text" style="padding: 14px; border: 1px solid #CFC3B0; border-radius: 6px; background: #FFFDF8"></label>
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Église / organisation<input type="text" style="padding: 14px; border: 1px solid #CFC3B0; border-radius: 6px; background: #FFFDF8"></label>
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">E-mail<input type="email" style="padding: 14px; border: 1px solid #CFC3B0; border-radius: 6px; background: #FFFDF8"></label>
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Téléphone / WhatsApp<input type="tel" style="padding: 14px; border: 1px solid #CFC3B0; border-radius: 6px; background: #FFFDF8"></label>
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Type d'événement<select style="padding: 14px; border: 1px solid #CFC3B0; border-radius: 6px; background: #FFFDF8"><option>Culte / célébration</option><option>Concert</option><option>Festival / convention</option><option>Autre</option></select></label>
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Date et ville<input type="text" style="padding: 14px; border: 1px solid #CFC3B0; border-radius: 6px; background: #FFFDF8"></label>
+<label style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Message<textarea rows="4" style="padding: 14px; border: 1px solid #CFC3B0; border-radius: 6px; background: #FFFDF8; resize: vertical"></textarea></label>
+<button type="submit" style="background: #221E2B; color: #F5EFE3; border: 0; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 16px; cursor: pointer">Envoyer la demande</button>
+</form>
+</div>
+</section>
+
+<!-- NEWSLETTER + FOOTER -->
+<footer id="contact" style="background: #12101A">
+<div style="max-width: 1280px; margin: 0 auto; padding: 96px 32px 48px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<div style="flex: 1 1 400px"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 36px">Ne manquez aucune sortie</h2><p style="margin: 8px 0 0; color: #B9B2A6">Nouveaux titres, dates de concerts et moments de louange, par e-mail.</p></div>
+<div style="flex: 1 1 380px; display: flex; flex-wrap: wrap; gap: 10px">
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #B9B2A6">Votre e-mail<input type="email" style="padding: 14px 16px; border: 1px solid rgba(245,239,227,0.25); border-radius: 999px; background: transparent; color: #F5EFE3"></label>
+<button type="button" style="align-self: flex-end; background: var(--accent); color: #12101A; border: 0; padding: 15px 24px; border-radius: 999px; font-weight: 600; cursor: pointer">S'inscrire</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; padding-top: 32px; border-top: 1px solid rgba(245,239,227,0.1); font-size: 14px; color: #B9B2A6">
+<span>© 2027 [Nom de l'artiste] · Booking : [e-mail] · [Téléphone]</span>
+<div style="display: flex; flex-wrap: wrap; gap: 20px"><a href="#contact">Instagram</a><a href="#contact">Facebook</a><a href="#contact">YouTube</a><a href="#contact">TikTok</a></div>
+</div>
+</div>
+</footer>
+</div>
+
+<script>
+(function () {
+  // Parallaxe : l'image de fond défile plus lentement que la page.
+  var hero = document.querySelector('[data-parallax-hero]');
+  var band = document.querySelector('[data-parallax-band]');
+  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var raf = null, on = false;
+  function bg(el) { return el && el.querySelector('.photo'); }
+  function tick() {
+    raf = null;
+    var vh = window.innerHeight;
+    if (hero) { var r = hero.getBoundingClientRect(); bg(hero).style.setProperty('--py', Math.max(-120, Math.min(120, -r.top * 0.3)) + 'px'); }
+    if (band) { var b = band.getBoundingClientRect(); bg(band).style.setProperty('--py', Math.max(-140, Math.min(140, (b.top + b.height / 2 - vh / 2) * -0.3)) + 'px'); }
+  }
+  function onScroll() { if (!raf) raf = requestAnimationFrame(tick); }
+  function sync() {
+    if (mq.matches) {
+      if (on) { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); on = false; }
+      [hero, band].forEach(function (el) { if (bg(el)) bg(el).style.setProperty('--py', '0px'); });
+    } else if (!on) {
+      window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll); on = true; tick();
+    }
+  }
+  if (mq.addEventListener) mq.addEventListener('change', sync);
+  sync();
+
+  // Liste des titres : un seul titre "en lecture" à la fois (à brancher sur un vrai lecteur audio).
+  document.querySelectorAll('.track .play').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var row = btn.closest('.track'), playing = row.classList.contains('is-playing');
+      document.querySelectorAll('.track').forEach(function (t) { t.classList.remove('is-playing'); t.querySelector('.play').setAttribute('aria-pressed', 'false'); });
+      if (!playing) { row.classList.add('is-playing'); btn.setAttribute('aria-pressed', 'true'); }
+    });
+  });
+
+  // Formulaire d'invitation : maquette seulement, pas d'envoi.
+  var form = document.getElementById('booking-form');
+  if (form) form.addEventListener('submit', function (e) { e.preventDefault(); alert('Maquette : la demande sera envoyée par le back-end.'); });
+})();
+</script>
+</body>
+</html>

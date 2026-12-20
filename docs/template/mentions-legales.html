@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mentions légales — Akpene Kassenin</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Vollkorn:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{--banner:#2E1A47;--gold:#D9A441;--ink:#1D1824;--muted:#5F5868;--line:#ECE8F0;--tint:color-mix(in srgb, var(--banner) 6%, #fff);--head:Roboto, Arial, sans-serif;--serif:Vollkorn, Georgia, serif;--sans:'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;background:#fff;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7}
+a{color:var(--banner)}
+[id]{scroll-margin-top:96px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 32px}
+
+/* En-tête */
+.top{position:sticky;top:0;z-index:10;background:#fff;box-shadow:0 1px 0 var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{font-family:var(--serif);font-size:26px;font-weight:900;letter-spacing:1px;color:var(--banner);text-decoration:none}
+.back{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;background:var(--banner);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.back:hover{background:color-mix(in srgb, var(--banner) 85%, #000)}
+
+/* Bandeau */
+.banner{background:var(--banner);color:#fff;padding:72px 0 64px}
+.crumb{font-size:14px;color:rgba(255,255,255,.7)}
+.crumb a{color:rgba(255,255,255,.85);text-decoration:none}
+.crumb a:hover{color:var(--gold)}
+.banner h1{font-family:var(--head);font-weight:900;font-size:clamp(38px,5vw,60px);margin:12px 0 8px;line-height:1.05}
+.banner p{margin:0;color:rgba(255,255,255,.75)}
+
+/* Contenu : sommaire + texte */
+.layout{display:grid;grid-template-columns:240px 1fr;gap:64px;padding:72px 32px 96px}
+.toc{position:sticky;top:110px;align-self:start;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.toc b{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.toc a{text-decoration:none;color:var(--ink);padding:8px 14px;border-left:2px solid var(--line)}
+.toc a:hover,.toc a.on{border-color:var(--gold);color:var(--banner);background:var(--tint)}
+article section{padding-bottom:48px;margin-bottom:48px;border-bottom:1px solid var(--line)}
+article section:last-child{border-bottom:0}
+h2{font-family:var(--head);font-size:34px;margin:0 0 20px;color:var(--banner)}
+h3{font-size:17px;margin:28px 0 6px}
+p,li{color:#3E3846}
+.card{background:var(--tint);border-radius:12px;padding:22px 26px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 32px}
+.card small{display:block;color:var(--muted);font-size:13px}
+.updated{font-size:14px;color:var(--muted)}
+
+/* Pied de page */
+.foot{background:var(--banner);color:rgba(255,255,255,.7);text-align:center;padding:32px 0;font-size:13px}
+.foot a{color:rgba(255,255,255,.85);text-decoration:none}
+.foot a:hover{color:var(--gold)}
+
+@media (max-width:800px){
+  .layout{grid-template-columns:1fr;gap:32px;padding-top:40px}
+  .toc{position:static;flex-direction:row;flex-wrap:wrap;gap:8px}
+  .toc b{flex-basis:100%;margin-bottom:0}
+  .toc a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
+  .card{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  .layout{padding:32px 20px 64px}
+  .top .wrap{height:64px}
+  .brand{font-size:20px}
+  .back{padding:9px 16px;font-size:14px}
+  .banner{padding:48px 0 40px}
+  h2{font-size:28px}
+  article section{padding-bottom:32px;margin-bottom:32px}
+  .card{padding:18px 20px}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+<script>
+  /* Reprend la couleur du bandeau choisie sur l'accueil */
+  try { var t = JSON.parse(localStorage.getItem('banner-theme') || 'null'); if (t) { var r = document.documentElement.style; r.setProperty('--banner', t[0]); r.setProperty('--gold', t[2]); } } catch (e) {}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="index.html" class="brand">Akpene Kassenin</a>
+    <a href="index.html" class="back">← Retour à l'accueil</a>
+  </div>
+</header>
+
+<div class="banner">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Accueil</a> / Informations légales</div>
+    <h1>Informations légales</h1>
+    <p>Mentions légales, conditions d'utilisation et politique de confidentialité.</p>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Sommaire">
+    <b>Sommaire</b>
+    <a href="#mentions">Mentions légales</a>
+    <a href="#conditions">Conditions d'utilisation</a>
+    <a href="#confidentialite">Confidentialité</a>
+  </nav>
+
+  <article>
+    <section id="mentions">
+      <h2>Mentions légales</h2>
+      <h3>Éditeur du site</h3>
+      <div class="card">
+        <div><small>Nom / raison sociale</small>[Akpene Kassenin — nom légal ou structure de gestion]</div>
+        <div><small>Forme juridique</small>[Entreprise individuelle, association, SARL…]</div>
+        <div><small>Adresse</small>[Adresse complète, ville, pays]</div>
+        <div><small>RCCM</small>[Numéro du registre du commerce]</div>
+        <div><small>IFU</small>[Identifiant fiscal unique]</div>
+        <div><small>Contact</small>[e-mail] · [téléphone]</div>
+      </div>
+      <h3>Directeur de la publication</h3>
+      <p>[Nom et prénom du responsable de la publication.]</p>
+      <h3>Hébergement</h3>
+      <p>[Nom de l'hébergeur], [adresse], [site web de l'hébergeur].</p>
+      <h3>Propriété intellectuelle</h3>
+      <p>L'ensemble des contenus de ce site (textes, photos, vidéos, musiques, pochettes, logo) est la propriété d'Akpene Kassenin ou de ses partenaires. Toute reproduction, diffusion ou utilisation sans autorisation écrite préalable est interdite.</p>
+      <h3>Crédits</h3>
+      <p>Photos : [nom du photographe]. Conception du site : [prestataire].</p>
+    </section>
+
+    <section id="conditions">
+      <h2>Conditions d'utilisation</h2>
+      <h3>Objet</h3>
+      <p>Ce site présente la musique, le ministère et l'actualité d'Akpene Kassenin. En le consultant, vous acceptez les présentes conditions.</p>
+      <h3>Contenus et liens externes</h3>
+      <p>Le site renvoie vers des plateformes tierces (Spotify, Apple Music, YouTube, Deezer, Boomplay, réseaux sociaux). Akpene Kassenin n'est pas responsable de leur contenu ni de leurs propres conditions d'utilisation.</p>
+      <h3>Demandes d'invitation</h3>
+      <p>L'envoi du formulaire d'invitation ne vaut pas engagement. Toute participation est confirmée par écrit après échange avec l'équipe.</p>
+      <h3>Responsabilité</h3>
+      <p>Les informations (dates d’événements, lieux, horaires) sont données à titre indicatif et peuvent être modifiées. Vérifiez auprès de l'organisateur avant de vous déplacer.</p>
+    </section>
+
+    <section id="confidentialite">
+      <h2>Politique de confidentialité</h2>
+      <h3>Données collectées</h3>
+      <p>Nous collectons uniquement les informations que vous nous transmettez :</p>
+      <ul>
+        <li><strong>Newsletter :</strong> votre adresse e-mail ;</li>
+        <li><strong>Formulaire d'invitation :</strong> nom, organisation, e-mail, téléphone, type d'événement, date, ville et message.</li>
+      </ul>
+      <h3>Utilisation</h3>
+      <p>Ces données servent uniquement à vous envoyer nos actualités et à répondre à vos demandes. Elles ne sont jamais vendues ni cédées à des tiers.</p>
+      <h3>Durée de conservation</h3>
+      <p>[Par exemple : jusqu'à votre désinscription pour la newsletter, 3 ans pour les demandes d'invitation.]</p>
+      <h3>Vos droits</h3>
+      <p>Vous pouvez demander l'accès, la rectification ou la suppression de vos données en écrivant à [e-mail]. Chaque e-mail de la newsletter contient aussi un lien de désinscription. [Au Bénin, ces droits sont encadrés par le Code du numérique et l'APDP.]</p>
+      <h3>Cookies et vidéos</h3>
+      <p>Le site n'utilise pas de cookies publicitaires. Les vidéos YouTube sont intégrées en mode « confidentialité renforcée » et ne déposent de cookies qu'au moment de la lecture.</p>
+      <p class="updated">Dernière mise à jour : [date].</p>
+    </section>
+  </article>
+</div>
+
+<footer class="foot">
+  <div class="wrap">© 2027 Akpene Kassenin · <a href="index.html">Retour à l'accueil</a></div>
+</footer>
+
+<script>
+  /* Surligne la rubrique en cours dans le sommaire */
+  (function () {
+    var links = document.querySelectorAll('.toc a');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('article section').forEach(function (s) { io.observe(s); });
+  })();
+</script>
+</body>
+</html>

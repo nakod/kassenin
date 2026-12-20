@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ album.title }} — {{ profile.name }}{% endblock %}
+
+{% block body %}
+<section style="max-width: 1280px; margin: 0 auto; padding: 112px 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+{% if album.coverImage %}<img src="{{ asset('uploads/' ~ album.coverImage) }}" alt="Pochette de {{ album.title }}" style="flex: 1 1 360px; max-width: 480px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px">{% endif %}
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase">{{ album.type.label }}</span>
+<h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: clamp(36px, 4vw, 56px)">{{ album.title }}</h1>
+<p style="margin: 0 0 16px; color: #B9B2A6">{{ album.releaseDate ? album.releaseDate|date('Y') }} · {{ album.tracks|length }} titres{{ album.label ? ' · ' ~ album.label }}</p>
+{% if album.description %}<p style="margin: 0 0 16px; line-height: 1.7; color: #D9D2C6">{{ album.description|nl2br }}</p>{% endif %}
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px">
+{% for platform, url in album.streamingLinks %}<a href="{{ url }}" target="_blank" rel="noopener" style="padding: 10px 16px; border: 1px solid rgba(245,239,227,0.3); border-radius: 999px; color: #F5EFE3; text-decoration: none">{{ platform }}</a>{% endfor %}
+</div>
+{% for track in album.tracks %}
+<details style="padding: 14px 0; border-bottom: 1px solid rgba(245,239,227,0.1)">
+<summary style="cursor: pointer; display: flex; gap: 16px; font-size: 17px"><span style="width: 28px; color: #B9B2A6">{{ '%02d'|format(track.position) }}</span><span style="flex: 1">{{ track.title }}</span><span style="color: #B9B2A6">{{ track.formattedDuration }}</span></summary>
+{% if track.previewFile %}<audio controls preload="none" src="{{ asset('uploads/' ~ track.previewFile) }}" style="width: 100%; margin-top: 12px"></audio>{% endif %}
+{% if track.lyrics %}<div style="margin-top: 12px; white-space: pre-line; line-height: 1.7; color: #D9D2C6">{{ track.lyrics }}</div>{% endif %}
+</details>
+{% endfor %}
+</div>
+</section>
+{% endblock %}

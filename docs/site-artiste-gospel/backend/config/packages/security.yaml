@@ -1,0 +1,26 @@
+# Accès au back-office /admin : un compte administrateur défini ici.
+# Générer le hash : php bin/console security:hash-password
+security:
+    password_hashers:
+        Symfony\Component\Security\Core\User\InMemoryUser: 'auto'
+    providers:
+        admins:
+            memory:
+                users:
+                    admin: { password: '%env(ADMIN_PASSWORD_HASH)%', roles: ['ROLE_ADMIN'] }
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+        main:
+            lazy: true
+            provider: admins
+            form_login:
+                login_path: admin_login
+                check_path: admin_login
+                default_target_path: admin
+            logout:
+                path: admin_logout
+    access_control:
+        - { path: ^/admin/login, roles: PUBLIC_ACCESS }
+        - { path: ^/admin, roles: ROLE_ADMIN }

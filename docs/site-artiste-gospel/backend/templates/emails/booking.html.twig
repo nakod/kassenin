@@ -1,0 +1,10 @@
+<h2>Nouvelle demande d'invitation</h2>
+<p><b>{{ booking.name }}</b>{% if booking.organization %} — {{ booking.organization }}{% endif %}</p>
+<ul>
+<li>E-mail : {{ booking.email }}</li>
+{% if booking.phone %}<li>Téléphone : {{ booking.phone }}</li>{% endif %}
+<li>Type : {{ booking.eventType }}</li>
+{% if booking.dateAndCity %}<li>Date et ville : {{ booking.dateAndCity }}</li>{% endif %}
+</ul>
+{% if booking.message %}<p style="white-space: pre-line">{{ booking.message }}</p>{% endif %}
+<p>Répondez directement à cet e-mail pour contacter l'organisateur.</p>

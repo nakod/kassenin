@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Musique — {{ profile.name }}{% endblock %}
+
+{% block body %}
+<section style="max-width: 1280px; margin: 0 auto; padding: 112px 32px; display: flex; flex-direction: column; gap: 40px">
+<div><span style="color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase">Musique</span>
+<h1 style="margin: 8px 0 0; font-family: Fraunces, Georgia, serif; font-size: clamp(40px, 5vw, 64px)">Discographie</h1></div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px">
+{% for album in albums %}
+<a href="{{ path('album_show', {slug: album.slug}) }}" style="flex: 1 1 240px; max-width: 300px; display: flex; flex-direction: column; gap: 10px; color: inherit; text-decoration: none">
+{% if album.coverImage %}<img src="{{ asset('uploads/' ~ album.coverImage) }}" alt="Pochette de {{ album.title }}" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover">{% else %}<div class="photo" style="width: 100%; aspect-ratio: 1 / 1; background: #221E2B"></div>{% endif %}
+<b style="font-weight: 600">{{ album.title }}</b><span style="color: #B9B2A6; font-size: 14px">{{ album.type.label }}{{ album.releaseDate ? ' · ' ~ album.releaseDate|date('Y') }}</span>
+</a>
+{% else %}
+<p style="color: #B9B2A6">La discographie arrive bientôt.</p>
+{% endfor %}
+</div>
+</section>
+{% endblock %}

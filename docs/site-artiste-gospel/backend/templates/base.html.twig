@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ profile.name }} — Site officiel{% endblock %}</title>
+<meta name="description" content="{% block description %}Site officiel de {{ profile.name }} : biographie, musique, vidéos, concerts et invitations.{% endblock %}">
+<meta property="og:title" content="{{ block('title') }}">
+<meta property="og:description" content="{{ block('description') }}">
+{% if profile.heroImage %}<meta property="og:image" content="{{ absolute_url(asset('uploads/' ~ profile.heroImage)) }}">{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset('css/site.css') }}">
+<style>:root{--accent:{{ profile.accentColor|default('#E3A93C') }}}</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #F5EFE3; background: #12101A; min-width: 0">
+<!-- NAV -->
+<header class="nav" style="position: sticky; top: 0; z-index: 20; background: rgba(18,16,26,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(245,239,227,0.08)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="{{ path('home') }}" style="font-family: Fraunces, Georgia, serif; font-size: 24px; font-weight: 600; letter-spacing: 0.5px">{{ profile.name }}</a>
+<nav aria-label="Menu principal" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
+<a href="{{ path('home') }}#bio">Biographie</a><a href="{{ path('home') }}#musique">Musique</a><a href="{{ path('home') }}#videos">Vidéos</a><a href="{{ path('home') }}#concerts">Concerts</a><a href="{{ path('home') }}#invitations">Invitations</a><a href="{{ path('home') }}#contact">Contact</a>
+</nav>
+<a href="{{ path('home') }}#musique" style="background: var(--accent); color: #12101A; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none">Écouter</a>
+</div>
+</header>
+
+
+{% block body %}{% endblock %}
+
+<!-- NEWSLETTER + FOOTER -->
+<footer id="contact" style="background: #12101A">
+<div style="max-width: 1280px; margin: 0 auto; padding: 96px 32px 48px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<div style="flex: 1 1 400px"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 36px">Ne manquez aucune sortie</h2><p style="margin: 8px 0 0; color: #B9B2A6">Nouveaux titres, dates de concerts et moments de louange, par e-mail.</p></div>
+<form method="post" action="{{ path('newsletter_submit') }}" style="flex: 1 1 380px; display: flex; flex-wrap: wrap; gap: 10px">
+<input type="hidden" name="_token" value="{{ csrf_token('newsletter') }}">
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #B9B2A6">Votre e-mail<input type="email" name="email" required style="padding: 14px 16px; border: 1px solid rgba(245,239,227,0.25); border-radius: 999px; background: transparent; color: #F5EFE3"></label>
+<button type="submit" style="align-self: flex-end; background: var(--accent); color: #12101A; border: 0; padding: 15px 24px; border-radius: 999px; font-weight: 600; cursor: pointer">S'inscrire</button>
+</form>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; padding-top: 32px; border-top: 1px solid rgba(245,239,227,0.1); font-size: 14px; color: #B9B2A6">
+<span>© {{ 'now'|date('Y') }} {{ profile.name }}{% if profile.bookingEmail %} · Booking : <a href="mailto:{{ profile.bookingEmail }}">{{ profile.bookingEmail }}</a>{% endif %}{% if profile.phone %} · {{ profile.phone }}{% endif %}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">{% for label, url in {Instagram: profile.instagramUrl, Facebook: profile.facebookUrl, YouTube: profile.youtubeUrl, TikTok: profile.tiktokUrl} %}{% if url %}<a href="{{ url }}" target="_blank" rel="noopener">{{ label }}</a>{% endif %}{% endfor %}</div>
+</div>
+</div>
+</footer>
+
+</div>
+<script src="{{ asset('js/site.js') }}" defer></script>
+</body>
+</html>

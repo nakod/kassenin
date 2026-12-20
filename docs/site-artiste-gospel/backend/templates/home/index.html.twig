@@ -1,0 +1,157 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<!-- HERO parallax -->
+<section id="accueil" data-parallax-hero style="position: relative; overflow: hidden; min-height: 760px; display: flex; align-items: flex-end">
+{% if profile.heroImage %}<img class="photo" src="{{ asset('uploads/' ~ profile.heroImage) }}" alt="Photo de l'artiste" style="position: absolute; left: 0; right: 0; top: -120px; width: 100%; height: calc(100% + 240px); background: #2A2433; color: #B9B2A6; display: flex; align-items: flex-start; justify-content: flex-end; padding: 180px 32px 0 0; box-sizing: border-box; font-size: 14px; transform: translateY(var(--py, 0px)); object-fit: cover">{% else %}<div class="photo" style="position: absolute; left: 0; right: 0; top: -120px; width: 100%; height: calc(100% + 240px); background: #2A2433; color: #B9B2A6; display: flex; align-items: flex-start; justify-content: flex-end; padding: 180px 32px 0 0; box-sizing: border-box; font-size: 14px; transform: translateY(var(--py, 0px))">Photo de l'artiste</div>{% endif %}
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,16,26,0.15) 0%, rgba(18,16,26,0.55) 55%, #12101A 100%)"></div>
+<div style="position: relative; max-width: 1280px; width: 100%; margin: 0 auto; padding: 0 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<span style="color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase">{{ featured ? featured.type.label ~ ' · disponible' : 'Bienvenue' }}</span>
+<h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: clamp(48px, 8vw, 104px); line-height: 0.95; font-weight: 700; max-width: 900px">{{ featured ? featured.title : profile.name }}</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #D9D2C6; max-width: 620px">{{ profile.tagline }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
+<a href="#musique" style="background: var(--accent); color: #12101A; padding: 16px 28px; border-radius: 999px; font-weight: 600; text-decoration: none">Écouter l'album</a>
+<a href="#videos" style="border: 1px solid rgba(245,239,227,0.5); color: #F5EFE3; padding: 16px 28px; border-radius: 999px; font-weight: 600; text-decoration: none">Voir le clip</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; font-size: 14px; color: #D9D2C6">
+{% for platform, url in featured ? featured.streamingLinks : [] %}<a href="{{ url }}" target="_blank" rel="noopener" style="padding: 8px 14px; border: 1px solid rgba(245,239,227,0.2); border-radius: 999px; color: #D9D2C6; text-decoration: none">{{ platform }}</a>{% endfor %}
+</div>
+</div>
+</section>
+
+
+<!-- BIO -->
+<section id="bio" style="background: #F5EFE3; color: #221E2B">
+<div style="max-width: 1280px; margin: 0 auto; padding: 112px 32px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+{% if profile.portraitImage %}<img src="{{ asset('uploads/' ~ profile.portraitImage) }}" alt="Portrait" style="flex: 1 1 380px; aspect-ratio: 4 / 5; background: #E4DACB; color: #5E5768; font-size: 14px; border-radius: 4px; object-fit: cover">{% else %}<div class="photo" style="flex: 1 1 380px; aspect-ratio: 4 / 5; background: #E4DACB; color: #5E5768; display: flex; align-items: center; justify-content: center; font-size: 14px; border-radius: 4px">Portrait</div>{% endif %}
+<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 20px; min-width: 0">
+<span style="color: #8A5A0B; font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase">Biographie</span>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: clamp(36px, 4vw, 56px); line-height: 1.05">{{ profile.bioTitle }}</h2>
+<div style="font-size: 18px; line-height: 1.7; color: #3B3545">{{ profile.shortBio|nl2br }}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; padding-top: 12px; border-top: 1px solid #D8CDBC">
+<div><div style="font-size: 13px; color: #5E5768">Origine</div><div style="font-family: Fraunces, Georgia, serif; font-size: 22px">{{ profile.origin }}</div></div>
+<div><div style="font-size: 13px; color: #5E5768">Débuts</div><div style="font-family: Fraunces, Georgia, serif; font-size: 22px">{{ profile.debutYear }}</div></div>
+<div><div style="font-size: 13px; color: #5E5768">Albums</div><div style="font-family: Fraunces, Georgia, serif; font-size: 22px">{{ discography|length + (featured ? 1 : 0) }}</div></div>
+<div><div style="font-size: 13px; color: #5E5768">Langues</div><div style="font-family: Fraunces, Georgia, serif; font-size: 22px">{{ profile.languages }}</div></div>
+</div>
+<a href="{{ path('biography') }}" style="color: #8A5A0B; font-weight: 600">Lire la biographie complète →</a>
+</div>
+</div>
+</section>
+
+
+{% if profile.quote %}
+<!-- PARALLAX BAND -->
+<section data-parallax-band style="position: relative; overflow: hidden; min-height: 520px; display: flex; align-items: center; justify-content: center">
+{% if profile.bandImage %}<img class="photo" src="{{ asset('uploads/' ~ profile.bandImage) }}" alt="Photo de concert" style="position: absolute; left: 0; right: 0; top: -140px; width: 100%; height: calc(100% + 280px); background: #2A2433; color: #B9B2A6; display: flex; align-items: flex-start; justify-content: flex-end; padding: 160px 32px 0 0; box-sizing: border-box; font-size: 14px; transform: translateY(var(--py, 0px)); object-fit: cover">{% else %}<div class="photo" style="position: absolute; left: 0; right: 0; top: -140px; width: 100%; height: calc(100% + 280px); background: #2A2433; color: #B9B2A6; display: flex; align-items: flex-start; justify-content: flex-end; padding: 160px 32px 0 0; box-sizing: border-box; font-size: 14px; transform: translateY(var(--py, 0px))">Photo de concert</div>{% endif %}
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(18,16,26,0.62)"></div>
+<blockquote style="position: relative; margin: 0; padding: 0 32px; max-width: 880px; text-align: center">
+<p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.25; font-style: italic">« {{ profile.quote }} »</p>
+<footer style="margin-top: 20px; color: var(--accent); font-size: 15px; letter-spacing: 2px; text-transform: uppercase">{{ profile.quoteReference }}</footer>
+</blockquote>
+</section>
+
+{% endif %}
+
+{% if featured %}
+<!-- MUSIQUE -->
+<section id="musique" style="max-width: 1280px; margin: 0 auto; padding: 112px 32px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div><span style="color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase">Musique</span>
+<h2 style="margin: 8px 0 0; font-family: Fraunces, Georgia, serif; font-size: clamp(36px, 4vw, 56px)">Dernière sortie</h2></div>
+<a href="{{ path('discography') }}" style="font-weight: 600">Toute la discographie →</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+{% if featured.coverImage %}<img src="{{ asset('uploads/' ~ featured.coverImage) }}" alt="Pochette de l'album" style="flex: 1 1 360px; max-width: 480px; aspect-ratio: 1 / 1; background: #2A2433; color: #B9B2A6; font-size: 14px; border-radius: 4px; object-fit: cover">{% else %}<div class="photo" style="flex: 1 1 360px; max-width: 480px; aspect-ratio: 1 / 1; background: #2A2433; color: #B9B2A6; display: flex; align-items: center; justify-content: center; font-size: 14px; border-radius: 4px">Pochette de l'album</div>{% endif %}
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0 0 4px; font-family: Fraunces, Georgia, serif; font-size: 32px">{{ featured.title }}</h3>
+<p style="margin: 0 0 16px; color: #B9B2A6">{{ featured.releaseDate ? featured.releaseDate|date('Y') }} · {{ featured.tracks|length }} titres{{ featured.label ? ' · ' ~ featured.label }}</p>
+{% for track in featured.tracks %}
+<div class="track"{% if track.previewFile %} data-src="{{ asset('uploads/' ~ track.previewFile) }}"{% endif %} style="display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(245,239,227,0.1)">
+<span style="width: 28px; color: #B9B2A6; font-size: 14px">{{ '%02d'|format(track.position) }}</span>
+<span class="track-title" style="flex: 1; font-size: 17px">{{ track.title }}</span>
+<button type="button" class="play" aria-label="Écouter {{ track.title }}" aria-pressed="false" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(245,239,227,0.3); background: transparent; color: #F5EFE3; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/></svg>
+</button>
+</div>
+{% endfor %}
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px">
+{% if featured.spotifyUrl %}<a href="{{ featured.spotifyUrl }}" target="_blank" rel="noopener" style="background: var(--accent); color: #12101A; padding: 14px 24px; border-radius: 999px; font-weight: 600; text-decoration: none">Écouter sur Spotify</a>{% endif %}
+<a href="{{ path('album_show', {slug: featured.slug}) }}" style="border: 1px solid rgba(245,239,227,0.4); color: #F5EFE3; padding: 14px 24px; border-radius: 999px; font-weight: 600; text-decoration: none">Paroles</a>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+{% for album in discography %}
+<a href="{{ path('album_show', {slug: album.slug}) }}" style="flex: 1 1 220px; max-width: 300px; display: flex; flex-direction: column; gap: 10px; color: inherit; text-decoration: none">{% if album.coverImage %}<img src="{{ asset('uploads/' ~ album.coverImage) }}" alt="Pochette" style="width: 100%; aspect-ratio: 1 / 1; background: #221E2B; color: #B9B2A6; font-size: 13px; object-fit: cover">{% else %}<div class="photo" style="width: 100%; aspect-ratio: 1 / 1; background: #221E2B; color: #B9B2A6; display: flex; align-items: center; justify-content: center; font-size: 13px">Pochette</div>{% endif %}<b style="font-weight: 600">{{ album.title }}</b><span style="color: #B9B2A6; font-size: 14px">{{ album.type.label }}{{ album.releaseDate ? ' · ' ~ album.releaseDate|date('Y') }}</span></a>
+{% endfor %}
+</div>
+</section>
+
+{% endif %}
+
+{% if videos is not empty %}
+<!-- VIDEOS -->
+<section id="videos" style="background: #1C1926">
+<div style="max-width: 1280px; margin: 0 auto; padding: 112px 32px; display: flex; flex-direction: column; gap: 40px">
+<div><span style="color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase">Vidéos</span>
+<h2 style="margin: 8px 0 0; font-family: Fraunces, Georgia, serif; font-size: clamp(36px, 4vw, 56px)">Clips &amp; sessions live</h2></div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+{% set main = videos|first %}
+<div style="flex: 2 1 560px; display: flex; flex-direction: column; gap: 12px"><div style="width: 100%; aspect-ratio: 16 / 9; background: #2A2433"><iframe src="{{ main.embedUrl }}" title="{{ main.title }}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen style="width: 100%; height: 100%; border: 0"></iframe></div><b style="font-size: 18px; font-weight: 600">{{ main.title }}</b></div>
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 20px">
+{% for video in videos|slice(1) %}
+<a href="https://www.youtube.com/watch?v={{ video.youtubeId }}" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 8px; color: inherit; text-decoration: none"><img src="{{ video.thumbnailUrl }}" alt="" loading="lazy" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #2A2433"><span>{{ video.title }}</span></a>
+{% endfor %}
+</div>
+</div>
+</div>
+</section>
+
+{% endif %}
+
+<!-- CONCERTS -->
+<section id="concerts" style="max-width: 1280px; margin: 0 auto; padding: 112px 32px; display: flex; flex-direction: column; gap: 32px">
+<div><span style="color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase">Concerts</span>
+<h2 style="margin: 8px 0 0; font-family: Fraunces, Georgia, serif; font-size: clamp(36px, 4vw, 56px)">Prochaines dates</h2></div>
+<div style="display: flex; flex-direction: column">
+{% for concert in concerts %}
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 24px 0; border-top: 1px solid rgba(245,239,227,0.12){{ loop.last ? '; border-bottom: 1px solid rgba(245,239,227,0.12)' }}"><div style="width: 140px; white-space: nowrap; font-family: Fraunces, Georgia, serif; font-size: 28px; color: var(--accent)">{{ concert.startsAt|format_date(pattern: 'd MMM', locale: 'fr') }}</div><div style="flex: 1 1 280px"><div style="font-size: 20px; font-weight: 600">{{ concert.city }}, {{ concert.country }}</div><div style="color: #B9B2A6">{{ concert.venue }}</div></div>{% if concert.ticketUrl %}<a href="{{ concert.ticketUrl }}" target="_blank" rel="noopener" style="border: 1px solid var(--accent); color: #F5EFE3; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none">Billets</a>{% endif %}</div>
+{% else %}
+<p style="color: #B9B2A6; padding: 24px 0; border-top: 1px solid rgba(245,239,227,0.12)">Aucune date annoncée pour le moment. Pour inviter {{ profile.name }}, utilisez le formulaire ci-dessous.</p>
+{% endfor %}
+</div>
+</section>
+
+
+<!-- INVITATIONS / BOOKING -->
+<section id="invitations" style="background: #F5EFE3; color: #221E2B">
+<div style="max-width: 1280px; margin: 0 auto; padding: 112px 32px; display: flex; flex-wrap: wrap; gap: 64px">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 20px; min-width: 0">
+<span style="color: #8A5A0B; font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase">Invitations</span>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: clamp(36px, 4vw, 56px); line-height: 1.05">Inviter {{ profile.name }}</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3B3545">Églises, festivals, conventions, organisateurs : envoyez votre demande, l'équipe vous répond.</p>
+<div style="margin-top: 12px; padding: 24px; background: #EBE2D3; border-radius: 8px; display: flex; flex-direction: column; gap: 8px">
+<b style="font-size: 18px">Kit presse</b>
+<span style="color: #3B3545">Biographie, photos HD, logo et fiche technique.</span>
+{% if profile.pressKitFile %}<a href="{{ asset('uploads/' ~ profile.pressKitFile) }}" download style="color: #8A5A0B; font-weight: 600">Télécharger le kit (PDF) →</a>{% else %}<span style="color: #5E5768">Bientôt disponible.</span>{% endif %}
+</div>
+</div>
+<form method="post" action="{{ path('booking_submit') }}" style="flex: 1 1 480px; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px" id="booking-form">
+<input type="hidden" name="_token" value="{{ csrf_token('booking') }}">
+<div style="position: absolute; left: -9999px" aria-hidden="true"><label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+{% for label, messages in app.flashes %}{% for message in messages %}<p role="status" style="flex: 1 1 100%; margin: 0; padding: 12px 16px; border-radius: 6px; background: {{ label == 'success' ? '#DDEBD6' : '#F3D9D2' }}; color: #221E2B">{{ message }}</p>{% endfor %}{% endfor %}
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Nom<input type="text" name="name" required style="padding: 14px; border: 1px solid #CFC3B0; border-radius: 6px; background: #FFFDF8"></label>
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Église / organisation<input type="text" name="organization" style="padding: 14px; border: 1px solid #CFC3B0; border-radius: 6px; background: #FFFDF8"></label>
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">E-mail<input type="email" name="email" required style="padding: 14px; border: 1px solid #CFC3B0; border-radius: 6px; background: #FFFDF8"></label>
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Téléphone / WhatsApp<input type="tel" name="phone" style="padding: 14px; border: 1px solid #CFC3B0; border-radius: 6px; background: #FFFDF8"></label>
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Type d'événement<select name="event_type" style="padding: 14px; border: 1px solid #CFC3B0; border-radius: 6px; background: #FFFDF8">{% for label, value in eventTypes %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select></label>
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Date et ville<input type="text" name="date_city" style="padding: 14px; border: 1px solid #CFC3B0; border-radius: 6px; background: #FFFDF8"></label>
+<label style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Message<textarea name="message" rows="4" style="padding: 14px; border: 1px solid #CFC3B0; border-radius: 6px; background: #FFFDF8; resize: vertical"></textarea></label>
+<button type="submit" style="background: #221E2B; color: #F5EFE3; border: 0; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 16px; cursor: pointer">Envoyer la demande</button>
+</form>
+</div>
+</section>
+
+
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Biographie — {{ profile.name }}{% endblock %}
+
+{% block body %}
+<section style="background: #F5EFE3; color: #221E2B">
+<div style="max-width: 860px; margin: 0 auto; padding: 112px 32px; display: flex; flex-direction: column; gap: 24px">
+<span style="color: #8A5A0B; font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase">Biographie</span>
+<h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: clamp(40px, 5vw, 64px); line-height: 1.05">{{ profile.bioTitle ?: profile.name }}</h1>
+{% if profile.portraitImage %}<img src="{{ asset('uploads/' ~ profile.portraitImage) }}" alt="Portrait de {{ profile.name }}" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px">{% endif %}
+<div style="font-size: 18px; line-height: 1.8; color: #3B3545">{{ (profile.longBio ?: profile.shortBio)|nl2br }}</div>
+<a href="{{ path('home') }}#invitations" style="color: #8A5A0B; font-weight: 600">Inviter {{ profile.name }} →</a>
+</div>
+</section>
+{% endblock %}
